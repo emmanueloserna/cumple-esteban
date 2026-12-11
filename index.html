@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz cumple, Esteban</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bowlby+One&family=Caveat:wght@600;700&family=DM+Serif+Display&family=Graduate&family=Special+Elite&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#ecebe6;
+  --navy:#0d2357;
+  --denim:#3c5b92;
+  --celeste:#a8c6ee;
+  --hielo:#dde8f6;
+  --rojo:#b3202a;
+  --kraft:#d8c3a0;
+  --mano:"Caveat", cursive;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-webkit-tap-highlight-color:transparent;user-select:none}
+
+.visor{position:fixed;inset:0;display:grid;place-items:center}
+.stage{position:absolute;left:50%;top:50%;translate:-50% -50%;width:1600px;height:900px;scale:var(--s,1);overflow:hidden;background:var(--papel);box-shadow:0 20px 60px rgb(0 0 0/.18)}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.slide{position:absolute;inset:0;visibility:hidden}
+.slide.activa{visibility:visible}
+
+.pz{position:absolute;left:var(--x);top:var(--y);width:var(--w);rotate:var(--r,0deg);height:auto;filter:drop-shadow(0 6px 7px rgb(20 30 70/.28));pointer-events:none}
+.borde{filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 8px 10px rgb(20 30 70/.3))}
+.mece{animation:mece 5s ease-in-out infinite}
+@keyframes mece{50%{translate:0 -10px}}
+
+/* letras de revista */
+.ransom{position:absolute;display:flex;flex-wrap:nowrap;gap:6px;align-items:flex-end}
+.ransom .l,.lt{display:inline-grid;place-items:center;padding:.06em .16em;line-height:1;box-shadow:3px 4px 0 rgb(0 0 0/.13)}
+.ransom .esp{width:.3em}
+.lt{position:absolute;left:var(--x);top:var(--y);rotate:var(--r,0deg);font-size:var(--f)}
+
+/* parche varsity */
+.varsity{position:absolute;font-family:"Graduate",serif;color:var(--hielo);background:var(--navy);padding:.12em .32em .08em;letter-spacing:.04em;line-height:1;border-radius:10px;
+  outline:3px dashed rgb(255 255 255/.75);outline-offset:-12px;box-shadow:0 8px 0 #091a40,0 14px 20px rgb(0 0 0/.25)}
+
+/* papel denim rasgado */
+.denim{position:absolute;background:repeating-linear-gradient(45deg,rgb(255 255 255/.05) 0 2px,transparent 2px 5px),radial-gradient(circle at 25% 20%,#4a6aa3,#34528a 70%);
+  clip-path:polygon(0 3%,6% 0,14% 2%,22% 0,31% 3%,40% 1%,49% 3%,58% 0,67% 2%,76% 0,85% 3%,94% 1%,100% 4%,98% 14%,100% 24%,97% 35%,100% 46%,98% 57%,100% 68%,97% 79%,100% 90%,97% 100%,86% 97%,75% 100%,64% 98%,53% 100%,42% 97%,31% 100%,20% 98%,9% 100%,0 96%,2% 85%,0 74%,3% 63%,0 52%,2% 41%,0 30%,3% 19%)}
+.denim::before{content:"";position:absolute;inset:0;opacity:.28;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath fill='%23fff' d='M20 8l3 8h8l-6 5 2 8-7-5-7 5 2-8-6-5h8zM65 50l3 8h8l-6 5 2 8-7-5-7 5 2-8-6-5h8z'/%3E%3C/svg%3E")}
+
+.periodico{position:absolute;background:#efece4;color:#6b6a64;font:12px/1.4 "DM Serif Display",serif;padding:16px;text-align:justify;overflow:hidden;
+  clip-path:polygon(0 4%,10% 0,22% 3%,35% 0,47% 2%,60% 0,73% 3%,86% 0,100% 2%,100% 100%,0 100%);box-shadow:0 6px 18px rgb(0 0 0/.12)}
+.kraft{position:absolute;background:var(--kraft);color:#2a2017;font-family:var(--mano);font-weight:700;padding:34px 44px;
+  background-image:radial-gradient(rgb(0 0 0/.05) 1px,transparent 1.2px);background-size:7px 7px;filter:drop-shadow(0 10px 14px rgb(60 40 10/.25));
+  clip-path:polygon(0 6%,5% 0,13% 4%,22% 1%,31% 5%,41% 0,52% 4%,63% 1%,74% 5%,85% 0,94% 4%,100% 2%,99% 30%,100% 60%,98% 96%,90% 100%,79% 96%,67% 100%,55% 96%,43% 100%,31% 96%,19% 100%,8% 96%,0 100%,2% 64%,0 34%)}
+.cinta{position:absolute;width:var(--w,130px);height:34px;left:var(--x);top:var(--y);rotate:var(--r,0deg);z-index:6;
+  background:repeating-linear-gradient(90deg,rgb(168 198 238/.78) 0 10px,rgb(255 255 255/.6) 10px 20px);clip-path:polygon(0 0,100% 0,97% 50%,100% 100%,0 100%,3% 50%)}
+.foto{position:absolute;left:var(--x);top:var(--y);width:var(--w);rotate:var(--r,0deg);background:#fff;padding:12px 12px 50px;box-shadow:0 10px 24px rgb(0 0 0/.22)}
+.foto img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:var(--pos,50% 20%)}
+.foto figcaption{position:absolute;bottom:8px;left:0;right:0;text-align:center;font:700 28px var(--mano);color:var(--navy)}
+.mano{font-family:var(--mano);font-weight:700;position:absolute}
+.maquina{position:absolute;font-family:"Special Elite";color:var(--navy);letter-spacing:.08em}
+
+/* razones */
+.num-razon{left:110px;top:120px;font-size:84px}
+.nota-razon{left:100px;top:270px;width:820px;min-height:330px;font-size:64px;line-height:1.05;rotate:-1.5deg;display:flex;align-items:center}
+.sticker-razon{position:absolute;left:1040px;top:170px;width:440px;height:540px;display:grid;place-items:center}
+.sticker-razon img{max-width:100%;max-height:100%;filter:drop-shadow(0 10px 14px rgb(20 30 70/.3))}
+.sticker-razon img.foto-e{filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 10px 14px rgb(20 30 70/.3))}
+.estrellas{position:absolute;left:100px;right:200px;bottom:40px;display:flex;justify-content:space-between}
+.estrellas i{width:34px;height:34px;background:#c4c8cf;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);transition:background .4s,scale .4s cubic-bezier(.2,1.6,.4,1)}
+.estrellas i.on{background:var(--navy);scale:1.15}
+.estrellas i.on:nth-child(3n){background:var(--denim)}
+
+/* frasco */
+.frasco{position:absolute;left:600px;top:250px;width:400px;height:530px;border:0;background:none;padding:0;cursor:pointer}
+.frasco:focus-visible{outline:4px dashed var(--navy);outline-offset:10px;border-radius:40px}
+.frasco svg.vidrio{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.frasco .dentro{position:absolute;left:12%;right:12%;top:24%;bottom:5%;overflow:hidden;border-radius:0 0 50px 50px}
+.frasco .dentro svg{position:absolute}
+.papel{left:50%;top:50%;width:720px;translate:-50% -50%;rotate:-2deg;z-index:60;display:none;font-size:58px;line-height:1.05;min-height:300px;padding:44px 56px 40px}
+.papel.ver{display:block}
+.papel .n{font-family:"Special Elite";font-size:22px;color:var(--navy);margin-bottom:10px}
+.papel button{margin-top:22px;font:700 28px var(--mano);background:var(--navy);color:#fff;border:0;border-radius:99px;padding:10px 26px;cursor:pointer}
+.papel button:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.velo{position:absolute;inset:0;z-index:59;background:rgb(13 35 87/.35);display:none}
+.velo.ver{display:block}
+
+.lluvia{position:absolute;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.lluvia svg{position:absolute;top:-90px;animation:cae linear forwards}
+@keyframes cae{to{transform:translateY(1000px) rotate(var(--giro,360deg))}}
+
+/* transición: papel denim rasgado */
+.barrido{position:absolute;top:-5%;left:0;width:120%;height:110%;z-index:70;pointer-events:none;translate:-120% 0;
+  background:repeating-linear-gradient(45deg,rgb(255 255 255/.05) 0 2px,transparent 2px 5px),var(--navy);
+  clip-path:polygon(4% 0,100% 0,96% 4%,100% 9%,95% 14%,99% 19%,95% 25%,100% 30%,96% 36%,99% 42%,95% 48%,100% 54%,96% 60%,99% 66%,95% 72%,100% 78%,96% 84%,99% 90%,95% 96%,100% 100%,0 100%,3% 94%,0 88%,4% 82%,0 76%,3% 70%,0 64%,4% 58%,0 52%,3% 46%,0 40%,4% 34%,0 28%,3% 22%,0 16%,4% 10%,0 4%)}
+
+.nav{position:fixed;right:18px;bottom:16px;display:flex;gap:8px;z-index:80}
+.nav button{width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:#fff;font:700 20px system-ui;cursor:pointer;box-shadow:0 4px 12px rgb(0 0 0/.2)}
+.nav button:focus-visible{outline:3px solid var(--celeste);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="visor" id="visor">
+<div class="stage" id="stage">
+
+  <!-- 1 · PORTADA -->
+  <section class="slide activa" aria-label="Portada: feliz cumple, Esteban">
+    <img class="pz mece" data-in src="img2/globos-plata.webp" alt="" style="--x:-60px;--y:-70px;--w:250px;--r:-8deg">
+    <div class="periodico" style="left:40px;top:640px;width:470px;height:300px;rotate:2deg" aria-hidden="true">Hoy se celebra la llegada al mundo de alguien que hace todo más bonito. Las fuentes consultadas coinciden: sonrisa peligrosa, estilo propio y una forma de mirar que desarma. Los vecinos reportan globos, gomitas y una fiesta que no piensa terminar temprano. Se recomienda abrazarlo varias veces durante el día y recordarle lo mucho que se le quiere. Edición especial de cumpleaños. Hoy se celebra la llegada al mundo de alguien que hace todo más bonito. Las fuentes consultadas coinciden: sonrisa peligrosa, estilo propio y una forma de mirar que desarma.</div>
+
+    <p class="mano" data-in style="left:200px;top:105px;font-size:118px;color:var(--rojo);rotate:-5deg;line-height:1">feliz cumple,</p>
+
+    <!-- ESTEBAN en recortes -->
+    <h1 class="sr">Esteban</h1>
+    <span class="lt" data-in style="--x:60px;--y:300px;--f:168px;--r:-7deg;font-family:'Abril Fatface';background:#fffdf6;color:var(--navy)" aria-hidden="true">E</span>
+    <span class="lt" data-in style="--x:198px;--y:360px;--f:128px;--r:6deg;font-family:'Bowlby One';background:var(--navy);color:var(--celeste)" aria-hidden="true">S</span>
+    <img class="pz" data-in src="img2/L-T.webp" alt="" style="--x:318px;--y:282px;--w:128px;--r:-4deg">
+    <span class="lt" data-in style="--x:440px;--y:392px;--f:96px;--r:9deg;font-family:'Special Elite';background:var(--celeste);color:var(--navy)" aria-hidden="true">E</span>
+    <img class="pz" data-in src="img2/L-B.webp" alt="" style="--x:520px;--y:290px;--w:140px;--r:-5deg">
+    <img class="pz" data-in src="img2/L-A.webp" alt="" style="--x:650px;--y:352px;--w:128px;--r:7deg">
+    <span class="lt" data-in style="--x:772px;--y:300px;--f:150px;--r:-5deg;font-family:'DM Serif Display';background:#111;color:#fff" aria-hidden="true">N</span>
+    <span class="cinta" style="--x:62px;--y:296px;--r:-24deg;--w:110px"></span>
+    <img class="pz" data-in src="img2/estrella-cromada-azul.webp" alt="" style="--x:292px;--y:338px;--w:72px;--r:14deg">
+    <img class="pz" data-in src="img2/destello.webp" alt="" style="--x:610px;--y:228px;--w:74px">
+    <img class="pz" data-in src="img2/glitter-plata.webp" alt="" style="--x:870px;--y:470px;--w:66px;--r:-10deg">
+    <img class="pz" data-in src="img2/glitter-azul4.webp" alt="" style="--x:150px;--y:500px;--w:60px;--r:12deg">
+    <p class="maquina" data-in style="left:250px;top:548px;font-size:24px">— edición especial de cumpleaños —</p>
+
+    <div class="denim" data-in style="left:960px;top:100px;width:540px;height:700px;rotate:4deg"></div>
+    <img class="pz borde" data-in="sube" src="img2/esteban3.webp" alt="Esteban con gorrito de cumpleaños" style="--x:990px;--y:285px;--w:490px">
+    <img class="pz" data-in src="img2/gorro-plata.webp" alt="" style="--x:1090px;--y:122px;--w:270px;--r:24deg">
+    <img class="pz mece" data-in src="img2/disco.webp" alt="" style="--x:1440px;--y:20px;--w:150px">
+    <img class="pz" data-in src="img2/corazon-navy.webp" alt="" style="--x:1450px;--y:600px;--w:140px;--r:12deg">
+    <img class="pz" data-in src="img2/destello2.webp" alt="" style="--x:900px;--y:110px;--w:100px">
+    <img class="pz" data-in src="img2/pinguinos.webp" alt="" style="--x:520px;--y:640px;--w:290px;--r:-4deg">
+    <img class="pz" data-in src="img2/perro1.webp" alt="" style="--x:790px;--y:620px;--w:200px;--r:6deg">
+    <p class="mano" style="left:290px;top:600px;font-size:32px;color:var(--rojo);rotate:-3deg">toca para empezar →</p>
+  </section>
+
+  <!-- 2 · TODOS DE FIESTA -->
+  <section class="slide" aria-label="Hoy todos estamos de fiesta">
+    <img class="pz mece" data-in src="img2/disco2.webp" alt="" style="--x:720px;--y:-30px;--w:160px">
+    <img class="pz mece" data-in src="img2/globos-navy.webp" alt="" style="--x:30px;--y:-20px;--w:230px;--r:-6deg">
+    <img class="pz mece" data-in src="img2/globos-plata.webp" alt="" style="--x:1380px;--y:-40px;--w:230px;--r:8deg">
+    <p class="mano" data-in style="left:420px;top:150px;font-size:96px;color:var(--rojo);rotate:-4deg">hoy todos</p>
+    <div class="ransom" data-ransom="ESTAMOS DE" data-semilla="9" style="left:380px;top:270px;font-size:92px"></div>
+    <div class="varsity" data-in style="left:560px;top:400px;font-size:112px;rotate:2deg">FIESTA</div>
+    <img class="pz" data-in src="img2/destello2.webp" alt="" style="--x:1110px;--y:180px;--w:110px">
+    <img class="pz" data-in src="img2/glitter-azul1.webp" alt="" style="--x:300px;--y:250px;--w:70px;--r:-14deg">
+    <img class="pz" data-in src="img2/estrella-plata.webp" alt="" style="--x:1050px;--y:420px;--w:100px;--r:12deg">
+
+    <img class="pz" data-in="sube" src="img2/perro3.webp" alt="" style="--x:20px;--y:320px;--w:230px;--r:-6deg">
+    <img class="pz" data-in="sube" src="img2/gato4.webp" alt="" style="--x:60px;--y:600px;--w:240px;--r:4deg">
+    <img class="pz" data-in="sube" src="img2/perro4.webp" alt="" style="--x:290px;--y:620px;--w:230px">
+    <img class="pz" data-in="sube" src="img2/gato3.webp" alt="" style="--x:500px;--y:650px;--w:210px;--r:-4deg">
+    <img class="pz borde" data-in="sube" src="img2/esteban7.webp" alt="Esteban con gorra" style="--x:690px;--y:570px;--w:250px">
+    <img class="pz" data-in src="img2/gorro-plata.webp" alt="" style="--x:830px;--y:515px;--w:115px;--r:42deg">
+    <img class="pz" data-in="sube" src="img2/torta-pisos.webp" alt="" style="--x:920px;--y:650px;--w:190px">
+    <img class="pz" data-in="sube" src="img2/perro6.webp" alt="" style="--x:1090px;--y:630px;--w:220px;--r:5deg">
+    <img class="pz" data-in="sube" src="img2/gato5.webp" alt="" style="--x:1310px;--y:560px;--w:230px;--r:-5deg">
+    <img class="pz" data-in="sube" src="img2/perro5.webp" alt="" style="--x:1380px;--y:270px;--w:200px;--r:6deg">
+  </section>
+
+  <!-- 3 · 26 RAZONES -->
+  <section class="slide" aria-label="26 razones por las que me gustas">
+    <div class="denim" data-in style="left:-40px;top:-40px;width:720px;height:620px;rotate:-5deg"></div>
+    <div class="varsity" data-in style="left:120px;top:110px;font-size:300px;rotate:-6deg;padding:.02em .2em 0">26</div>
+    <img class="pz" data-in src="img2/corazon-globo.webp" alt="" style="--x:560px;--y:70px;--w:170px;--r:14deg">
+    <div class="ransom" data-ransom="RAZONES" data-semilla="21" style="left:740px;top:200px;font-size:96px"></div>
+    <div class="ransom" data-ransom="POR LAS QUE" data-semilla="2" style="left:770px;top:330px;font-size:60px"></div>
+    <p class="mano" data-in style="left:800px;top:400px;font-size:150px;color:var(--rojo);rotate:-5deg;line-height:1">me gustas</p>
+    <img class="pz" data-in src="img2/pinguinos.webp" alt="" style="--x:120px;--y:560px;--w:330px;--r:3deg">
+    <img class="pz" data-in src="img2/favorite-person.webp" alt="" style="--x:450px;--y:690px;--w:290px;--r:-6deg">
+    <figure class="foto" data-in style="--x:1220px;--y:440px;--w:280px;--r:7deg;--pos:50% 25%"><img src="fotos/foto5.jpg" alt="Esteban en un concierto"><figcaption>mi persona favorita</figcaption></figure>
+    <span class="cinta" style="--x:1290px;--y:425px;--r:-8deg"></span>
+    <img class="pz" data-in src="img2/gato6.webp" alt="" style="--x:740px;--y:600px;--w:220px;--r:-4deg">
+    <img class="pz" data-in src="img2/beso-azul.webp" alt="" style="--x:1400px;--y:80px;--w:170px;--r:-10deg">
+    <img class="pz" data-in src="img2/destello2.webp" alt="" style="--x:1100px;--y:70px;--w:110px">
+    <img class="pz" data-in src="img2/glitter-plata2.webp" alt="" style="--x:1000px;--y:560px;--w:100px;--r:10deg">
+    <img class="pz" data-in src="img2/estrella-azul.webp" alt="" style="--x:1080px;--y:720px;--w:90px;--r:-14deg">
+  </section>
+
+  <!-- 4 · RAZONES UNA A UNA -->
+  <section class="slide" aria-label="Razones" data-pasos="26">
+    <img class="pz" src="img2/destello2.webp" alt="" style="--x:30px;--y:40px;--w:100px">
+    <img class="pz" src="img2/glitter-azul2.webp" alt="" style="--x:900px;--y:80px;--w:90px;--r:12deg">
+    <img class="pz" src="img2/glitter-plata.webp" alt="" style="--x:950px;--y:690px;--w:80px;--r:-8deg">
+    <img class="pz mece" src="img2/disco.webp" alt="" style="--x:1460px;--y:20px;--w:120px">
+    <div class="ransom num-razon" id="numRazon"></div>
+    <div class="kraft nota-razon" id="notaRazon" aria-live="polite"></div>
+    <span class="cinta" style="--x:420px;--y:250px;--r:-4deg;--w:170px"></span>
+    <div class="denim" style="left:1010px;top:110px;width:520px;height:640px;rotate:3deg"></div>
+    <img class="pz" src="img2/beso-azul2.webp" alt="" style="--x:120px;--y:640px;--w:150px;--r:-10deg">
+    <img class="pz" src="img2/corazon-celeste2.webp" alt="" style="--x:830px;--y:600px;--w:110px;--r:12deg">
+    <div class="sticker-razon" id="stickerRazon"><img alt=""></div>
+    <div class="estrellas" id="estrellas"></div>
+  </section>
+
+  <!-- 5 · FRASCO -->
+  <section class="slide" aria-label="Frasco de gomitas" id="frasco">
+    <div class="ransom" data-ransom="¿DÍA GRIS?" data-semilla="14" style="left:480px;top:40px;font-size:96px"></div>
+    <p class="mano" data-in style="left:560px;top:165px;font-size:70px;color:var(--rojo);rotate:-3deg">saca una gomita</p>
+    <button class="frasco" id="btnFrasco" aria-label="Sacar un papelito al azar" data-in="sube">
+      <div class="dentro" id="dentro"></div>
+      <svg class="vidrio" viewBox="0 0 400 530" aria-hidden="true">
+        <rect x="95" y="20" width="210" height="62" rx="14" fill="#0d2357"/>
+        <rect x="103" y="28" width="194" height="46" rx="10" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 7" opacity=".7"/>
+        <path d="M108 82 Q50 112 50 180 L50 462 Q50 515 112 515 L288 515 Q350 515 350 462 L350 180 Q350 112 292 82 Z" fill="rgb(220 232 246/.3)" stroke="#fff" stroke-width="8"/>
+        <path d="M80 200 L80 430" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".7"/>
+        <rect x="120" y="290" width="160" height="70" fill="#d8c3a0" transform="rotate(-4 200 325)"/>
+        <text x="200" y="336" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="40" fill="#0d2357" transform="rotate(-4 200 325)">para ti</text>
+      </svg>
+    </button>
+    <p class="mano" style="left:600px;top:800px;font-size:32px;color:var(--navy)">tócalo · sale un papelito distinto cada vez</p>
+    <img class="pz" data-in src="img2/perro2.webp" alt="" style="--x:220px;--y:430px;--w:300px;--r:-6deg">
+    <img class="pz" data-in src="img2/gato2.webp" alt="" style="--x:1070px;--y:450px;--w:320px;--r:5deg">
+    <img class="pz" data-in src="img2/osito.webp" alt="" style="--x:60px;--y:120px;--w:200px;--r:-8deg">
+    <img class="pz" data-in src="img2/corazon-besos.webp" alt="" style="--x:1300px;--y:110px;--w:210px;--r:10deg">
+    <img class="pz" data-in src="img2/glitter-azul3.webp" alt="" style="--x:1040px;--y:200px;--w:90px">
+    <img class="pz" data-in src="img2/destello2.webp" alt="" style="--x:330px;--y:250px;--w:110px">
+    <img class="pz" data-in src="img2/estrella-plata2.webp" alt="" style="--x:1440px;--y:700px;--w:120px;--r:-12deg">
+    <img class="pz" data-in src="img2/corazon-celeste.webp" alt="" style="--x:60px;--y:720px;--w:130px;--r:8deg">
+  </section>
+
+  <!-- 6 · FINAL -->
+  <section class="slide" aria-label="Final: my boy, love you">
+    <div class="denim" data-in style="left:880px;top:70px;width:620px;height:700px;rotate:-3deg"></div>
+    <img class="pz borde" data-in="sube" src="img2/esteban1.webp" alt="Esteban con camisa verde" style="--x:940px;--y:200px;--w:520px">
+    <img class="pz" data-in src="img2/gorro-plata.webp" alt="" style="--x:1010px;--y:50px;--w:220px;--r:22deg">
+    <img class="pz" data-in src="img2/R-m.webp" alt="" style="--x:120px;--y:120px;--w:120px;--r:-6deg">
+    <img class="pz" data-in src="img2/R-Y.webp" alt="" style="--x:245px;--y:105px;--w:78px;--r:5deg">
+    <img class="pz" data-in src="img2/R-B.webp" alt="" style="--x:360px;--y:110px;--w:95px;--r:-3deg">
+    <img class="pz" data-in src="img2/R-O.webp" alt="" style="--x:458px;--y:130px;--w:82px;--r:6deg">
+    <img class="pz" data-in src="img2/R-y.webp" alt="" style="--x:545px;--y:108px;--w:88px;--r:-4deg">
+    <img class="pz" data-in src="img2/R-lo.webp" alt="" style="--x:140px;--y:270px;--w:200px;--r:-4deg">
+    <img class="pz" data-in src="img2/R-v.webp" alt="" style="--x:338px;--y:280px;--w:110px;--r:3deg">
+    <img class="pz" data-in src="img2/R-e.webp" alt="" style="--x:450px;--y:285px;--w:95px;--r:-2deg">
+    <img class="pz" data-in src="img2/R-you.webp" alt="" style="--x:575px;--y:268px;--w:200px;--r:4deg">
+    <p class="sr">My boy, love you</p>
+    <p class="mano" data-in style="left:140px;top:440px;font-size:80px;color:var(--navy);rotate:-3deg;line-height:.95">feliz cumple,<br>mi Esteban</p>
+    <img class="pz" data-in src="img2/pinguinos.webp" alt="" style="--x:660px;--y:330px;--w:210px;--r:5deg">
+    <img class="pz" data-in src="img2/torta-navy.webp" alt="" style="--x:540px;--y:540px;--w:290px">
+    <img class="pz mece" data-in src="img2/globos-navy.webp" alt="" style="--x:1400px;--y:-40px;--w:210px">
+    <img class="pz" data-in src="img2/beso-rojo.webp" alt="" style="--x:700px;--y:110px;--w:150px;--r:10deg">
+    <img class="pz" data-in src="img2/favorite-person.webp" alt="" style="--x:1180px;--y:710px;--w:290px;--r:-4deg">
+    <img class="pz" data-in src="img2/gato6.webp" alt="" style="--x:50px;--y:630px;--w:230px;--r:-5deg">
+    <img class="pz" data-in src="img2/perro1.webp" alt="" style="--x:290px;--y:660px;--w:200px;--r:5deg">
+    <img class="pz" data-in src="img2/gato1.webp" alt="" style="--x:830px;--y:650px;--w:180px;--r:-3deg">
+    <img class="pz" data-in src="img2/estrella-cromada.webp" alt="" style="--x:840px;--y:40px;--w:100px;--r:-12deg">
+    <img class="pz" data-in src="img2/destello2.webp" alt="" style="--x:30px;--y:30px;--w:100px">
+  </section>
+
+  <div class="velo" id="velo"></div>
+  <div class="kraft papel" id="papel" role="dialog" aria-modal="true" aria-label="Papelito">
+    <div class="n" id="papelN"></div>
+    <div id="papelT"></div>
+    <button id="otro">otro papelito</button>
+  </div>
+  <div class="lluvia" id="lluvia" aria-hidden="true"></div>
+  <div class="barrido" id="barrido" aria-hidden="true"></div>
+</div>
+</div>
+<nav class="nav" aria-label="Navegación"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button></nav>
+
+<script type="module">
+const RAZONES = [
+  "Porque contigo todo se siente más fácil.",
+  "Por cómo me miras.",
+  "Porque tu risa me arregla el día.",
+  "Porque eres lindo hasta recién levantado.",
+  "Porque tienes un estilo que nadie tiene.",
+  "Porque contigo puedo ser yo.",
+  "Porque me escuchas de verdad.",
+  "Por tus abrazos.",
+  "Porque haces especiales los días normales.",
+  "Porque tienes paciencia conmigo.",
+  "Porque te quedan bien hasta las gafas de sol de noche.",
+  "Porque me haces reír cuando menos quiero.",
+  "Porque eres valiente.",
+  "Por tu forma de ver el mundo.",
+  "Porque contigo el plan más simple es el mejor.",
+  "Porque me cuidas.",
+  "Porque siempre tienes algo bonito que decir.",
+  "Por la paz que me das.",
+  "Porque eres tú, sin filtros.",
+  "Porque me inspiras a ser mejor.",
+  "Porque contigo el tiempo pasa volando.",
+  "Porque tu voz me calma.",
+  "Porque eres más tierno que todos estos perritos y gatitos.",
+  "Porque me haces sentir en casa.",
+  "Porque cada día descubro algo nuevo de ti.",
+  "Porque te quiero, y ya. Eso basta."
+];
+const STICKERS = ["perro1","esteban1","gato1","esteban3","perro3","esteban2","gato3","pinguinos","perro4","esteban7","gato5","esteban4","perro6","gato4","esteban6","perro2","osito","esteban5","gato2","perro5","esteban2","gato6","perro3","esteban1","corazon-navy2","esteban3"];
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const azar = (a, b) => a + Math.random() * (b - a);
+const elegir = a => a[Math.floor(Math.random() * a.length)];
+
+const stage = $("#stage");
+const ajustar = () => stage.style.setProperty("--s", Math.min(innerWidth / 1600, innerHeight / 900));
+addEventListener("resize", ajustar); ajustar();
+
+/* letras de revista con semilla fija */
+const ESTILOS = [
+  { f: '"Bowlby One"', bg: "#0d2357", c: "#dde8f6" },
+  { f: '"Abril Fatface"', bg: "#fffdf6", c: "#0d2357" },
+  { f: '"Special Elite"', bg: "#a8c6ee", c: "#0d2357" },
+  { f: '"Graduate"', bg: "#3c5b92", c: "#fff" },
+  { f: '"DM Serif Display"', bg: "#111", c: "#fff" },
+  { f: '"Bebas Neue"', bg: "#dde8f6", c: "#1d3f86" },
+  { f: '"Abril Fatface"', bg: "#c9cdd3", c: "#0d2357" },
+  { f: '"Bowlby One"', bg: "#fff", c: "#3c5b92" }
+];
+const semilla = n => () => { n = (n * 9301 + 49297) % 233280; return n / 233280; };
+function pintarRansom(el, texto, r) {
+  el.innerHTML = "";
+  el.setAttribute("aria-label", texto);
+  for (const ch of texto) {
+    if (ch === " ") { const e = document.createElement("span"); e.className = "esp"; el.append(e); continue; }
+    const s = ESTILOS[Math.floor(r() * ESTILOS.length)];
+    const l = document.createElement("span");
+    l.className = "l"; l.textContent = ch; l.setAttribute("aria-hidden", "true");
+    l.style.cssText = `font-family:${s.f};background:${s.bg};color:${s.c};rotate:${(r() * 14 - 7).toFixed(1)}deg;font-size:${(0.8 + r() * 0.35).toFixed(2)}em;translate:0 ${(r() * 12 - 6).toFixed(0)}px`;
+    el.append(l);
+  }
+}
+$$("[data-ransom]").forEach(el => pintarRansom(el, el.dataset.ransom, semilla(+el.dataset.semilla || 1)));
+
+/* gomitas tipo osito y gusanito */
+const DULCES = ["#e8253a", "#ffcf2e", "#36c46b", "#ff8a1f", "#f04da0", "#7fc4ff"];
+function osito(color, size) {
+  const id = "o" + Math.random().toString(36).slice(2, 7);
+  return `<svg width="${size}" height="${size * 1.2}" viewBox="0 0 50 60" aria-hidden="true"><defs><radialGradient id="${id}" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".35" stop-color="${color}" stop-opacity=".92"/><stop offset="1" stop-color="${color}"/></radialGradient></defs>
+  <g fill="url(#${id})"><circle cx="14" cy="9" r="6"/><circle cx="36" cy="9" r="6"/><ellipse cx="25" cy="17" rx="13" ry="11"/><ellipse cx="25" cy="40" rx="15" ry="16"/><ellipse cx="9" cy="32" rx="6" ry="5"/><ellipse cx="41" cy="32" rx="6" ry="5"/><ellipse cx="14" cy="54" rx="7" ry="6"/><ellipse cx="36" cy="54" rx="7" ry="6"/></g>
+  <ellipse cx="19" cy="34" rx="4" ry="7" fill="#fff" opacity=".45"/></svg>`;
+}
+function gusanito(c1, c2, size) {
+  const id = "g" + Math.random().toString(36).slice(2, 7);
+  return `<svg width="${size}" height="${size * .5}" viewBox="0 0 120 60" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset=".5" stop-color="${c1}"/><stop offset=".5" stop-color="${c2}"/></linearGradient></defs>
+  <path d="M10 40 C30 0 50 60 70 25 S105 10 112 30" stroke="url(#${id})" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <path d="M10 40 C30 0 50 60 70 25 S105 10 112 30" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="1 7" opacity=".9"/></svg>`;
+}
+const dulce = () => Math.random() < .6 ? osito(elegir(DULCES), azar(34, 58)) : gusanito(elegir(DULCES), elegir(DULCES), azar(70, 110));
+const dentro = $("#dentro");
+for (let i = 0; i < 40; i++) {
+  const w = document.createElement("div"); w.innerHTML = dulce();
+  const s = w.firstElementChild;
+  s.style.left = azar(-10, 80) + "%"; s.style.top = azar(10, 90) + "%"; s.style.rotate = azar(-70, 70) + "deg";
+  dentro.append(s);
+}
+const lluvia = $("#lluvia");
+function llover(n = 24) {
+  if (reduce) return;
+  for (let i = 0; i < n; i++) {
+    const w = document.createElement("div"); w.innerHTML = dulce();
+    const s = w.firstElementChild;
+    s.style.left = azar(0, 1560) + "px";
+    s.style.animationDuration = azar(2.4, 4.4) + "s";
+    s.style.animationDelay = azar(0, 1) + "s";
+    s.style.setProperty("--giro", azar(-540, 540) + "deg");
+    lluvia.append(s);
+    s.addEventListener("animationend", () => s.remove());
+  }
+}
+
+/* entradas: cada recorte se pega con un golpe */
+function entrar(slide) {
+  if (reduce) return;
+  $$("[data-in], .ransom .l", slide).forEach((el, i) => {
+    const sube = el.dataset.in === "sube";
+    const k = sube
+      ? [{ transform: "translateY(520px)", opacity: 0 }, { transform: "none", opacity: 1 }]
+      : [{ transform: `scale(1.7) rotate(${azar(-22, 22)}deg)`, opacity: 0 }, { transform: "none", opacity: 1 }];
+    el.animate(k, { duration: sube ? 900 : 480, delay: 100 + i * 42, easing: "cubic-bezier(.2,1.6,.4,1)", fill: "backwards", composite: "add" });
+  });
+}
+function salir(slide) {
+  if (reduce) return;
+  $$("[data-in]", slide).forEach(el =>
+    el.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${azar(-120, 120)}px, ${azar(-80, 80)}px) scale(.6) rotate(${azar(-30, 30)}deg)`, opacity: 0 }],
+      { duration: 260, easing: "cubic-bezier(.5,0,.75,0)", composite: "add", fill: "forwards" }).finished.then(a => a.cancel()));
+}
+
+/* navegación con barrido de papel rasgado */
+const slides = $$(".slide");
+const barrido = $("#barrido");
+let actual = 0, paso = 0, ocupado = false;
+async function irA(n, dir = 1) {
+  if (ocupado || n < 0 || n >= slides.length || n === actual) return;
+  ocupado = true;
+  const antes = slides[actual], despues = slides[n];
+  salir(antes);
+  if (!reduce) await barrido.animate([{ translate: dir > 0 ? "-120% 0" : "120% 0" }, { translate: "-10% 0" }], { duration: 440, easing: "cubic-bezier(.7,0,.3,1)", fill: "forwards" }).finished;
+  antes.classList.remove("activa");
+  despues.classList.add("activa");
+  actual = n;
+  if (despues.dataset.pasos) mostrarRazon(dir > 0 ? 0 : RAZONES.length - 1, false);
+  entrar(despues);
+  if (!reduce) await barrido.animate([{ translate: "-10% 0" }, { translate: dir > 0 ? "120% 0" : "-120% 0" }], { duration: 480, easing: "cubic-bezier(.7,0,.3,1)", fill: "forwards" }).finished;
+  if (n === 0) llover(16);
+  if (n === slides.length - 1) llover(46);
+  ocupado = false;
+}
+
+/* razones */
+const numRazon = $("#numRazon"), nota = $("#notaRazon"), stk = $("#stickerRazon"), stkImg = $("img", stk), estrellas = $("#estrellas");
+RAZONES.forEach(() => estrellas.append(document.createElement("i")));
+function mostrarRazon(i, animar = true) {
+  paso = i;
+  pintarRansom(numRazon, "#" + String(i + 1).padStart(2, "0"), semilla(i * 7 + 3));
+  nota.textContent = RAZONES[i];
+  const img = STICKERS[i];
+  stkImg.src = `img2/${img}.webp`;
+  stkImg.className = img.startsWith("esteban") ? "foto-e" : "";
+  stk.style.rotate = (i % 2 ? 5 : -5) + "deg";
+  $$("i", estrellas).forEach((e, k) => e.classList.toggle("on", k <= i));
+  if (reduce || !animar) return;
+  $$(".l", numRazon).forEach((l, k) => l.animate([{ transform: "scale(1.8) rotate(20deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 450, delay: k * 60, easing: "cubic-bezier(.2,1.6,.4,1)", fill: "backwards", composite: "add" }));
+  nota.animate([{ transform: "translateX(-60px) rotate(-6deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 550, easing: "cubic-bezier(.22,1,.36,1)", composite: "add" });
+  stk.animate([{ transform: "scale(1.5) rotate(18deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 520, easing: "cubic-bezier(.2,1.6,.4,1)", composite: "add" });
+  if (i === RAZONES.length - 1) llover(30);
+}
+
+const papel = $("#papel"), velo = $("#velo");
+function siguiente() {
+  if (papel.classList.contains("ver")) return;
+  if (slides[actual].dataset.pasos && paso < RAZONES.length - 1) return mostrarRazon(paso + 1);
+  irA(actual + 1, 1);
+}
+function anterior() {
+  if (papel.classList.contains("ver")) return cerrarPapel();
+  if (slides[actual].dataset.pasos && paso > 0) return mostrarRazon(paso - 1);
+  irA(actual - 1, -1);
+}
+document.addEventListener("keydown", e => {
+  if (["ArrowRight", " ", "PageDown"].includes(e.key) && !e.target.closest("button")) { e.preventDefault(); siguiente(); }
+  if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); anterior(); }
+  if (e.key === "Escape") cerrarPapel();
+});
+$("#next").addEventListener("click", siguiente);
+$("#prev").addEventListener("click", anterior);
+$("#visor").addEventListener("click", e => {
+  if (e.target.closest("button, .papel")) return;
+  e.clientX < innerWidth * .25 ? anterior() : siguiente();
+});
+let toqueX = null;
+addEventListener("touchstart", e => { toqueX = e.touches[0].clientX; }, { passive: true });
+addEventListener("touchend", e => {
+  if (toqueX === null) return;
+  const dx = e.changedTouches[0].clientX - toqueX; toqueX = null;
+  if (Math.abs(dx) > 50) dx < 0 ? siguiente() : anterior();
+});
+
+/* papelitos al azar */
+let ultimo = -1;
+function sacarPapel(e) {
+  e?.stopPropagation();
+  let i; do { i = Math.floor(Math.random() * RAZONES.length); } while (i === ultimo);
+  ultimo = i;
+  $("#papelN").textContent = `razón #${i + 1}`;
+  $("#papelT").textContent = RAZONES[i];
+  papel.classList.add("ver"); velo.classList.add("ver");
+  if (!reduce) {
+    $("#btnFrasco").animate([{ rotate: "0deg" }, { rotate: "-7deg" }, { rotate: "6deg" }, { rotate: "-3deg" }, { rotate: "0deg" }], { duration: 480 });
+    papel.animate([{ transform: "translateY(300px) scale(.2) rotate(25deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 650, easing: "cubic-bezier(.2,1.6,.4,1)", composite: "add" });
+    llover(8);
+  }
+  $("#otro").focus();
+}
+function cerrarPapel() { papel.classList.remove("ver"); velo.classList.remove("ver"); }
+$("#btnFrasco").addEventListener("click", sacarPapel);
+$("#otro").addEventListener("click", sacarPapel);
+velo.addEventListener("click", e => { e.stopPropagation(); cerrarPapel(); });
+
+/* #frasco abre directo el frasco; #3 abre la diapositiva 3 */
+const h = location.hash.slice(1);
+const inicial = h === "frasco" ? slides.indexOf($("#frasco")) : Math.max(0, Math.min(slides.length - 1, (parseInt(h) || 1) - 1));
+if (inicial) { slides[0].classList.remove("activa"); slides[inicial].classList.add("activa"); actual = inicial; if (slides[inicial].dataset.pasos) mostrarRazon(0, false); }
+document.fonts.ready.then(() => { entrar(slides[actual]); if (actual === 0) setTimeout(() => llover(16), 700); });
+</script>
+</body>
+</html>
