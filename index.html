@@ -27,11 +27,20 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.35;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .slide{position:absolute;inset:0;visibility:hidden}
-.slide.activa{visibility:visible}
+.slide.activa{visibility:visible;z-index:2}
 
 .pz{position:absolute;left:var(--x);top:var(--y);width:var(--w);rotate:var(--r,0deg);height:auto;filter:drop-shadow(0 6px 7px rgb(20 30 70/.28));pointer-events:none}
 .borde{filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 8px 10px rgb(20 30 70/.3))}
 .difuso{filter:saturate(.92) contrast(1.03);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 46%,#000 52%,rgb(0 0 0/.6) 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 46%,#000 52%,rgb(0 0 0/.6) 72%,transparent 100%)}
+.silueta{-webkit-mask-image:linear-gradient(to bottom,#000 90%,transparent 100%);mask-image:linear-gradient(to bottom,#000 90%,transparent 100%);
+  filter:drop-shadow(0 0 18px rgb(255 255 255/.55)) drop-shadow(0 12px 24px rgb(13 35 87/.25))}
+.foto-razon{position:absolute;left:1000px;top:60px;width:560px;height:760px;display:grid;place-items:end center}
+.foto-razon img{max-width:100%;max-height:100%}
+.tapa{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h,150px);rotate:var(--r,0deg);background:#f5f2eb;
+  background-image:radial-gradient(rgb(0 0 0/.035) 1px,transparent 1.2px);background-size:6px 6px;filter:drop-shadow(0 -4px 8px rgb(20 30 70/.18));
+  clip-path:polygon(0 18%,4% 10%,9% 16%,14% 6%,20% 13%,26% 4%,32% 12%,38% 5%,44% 14%,50% 3%,56% 11%,62% 4%,68% 13%,74% 6%,80% 15%,86% 5%,92% 12%,97% 4%,100% 10%,100% 100%,0 100%)}
+.tapa.diario{background:#ece8de;color:#77746c;font:12px/1.45 "DM Serif Display",serif;padding:30px 18px 0;text-align:justify;overflow:hidden}
+.tapa.kraft2{background-color:var(--kraft)}
 .mece{animation:mece 5s ease-in-out infinite}
 @keyframes mece{50%{translate:0 -10px}}
 
@@ -66,7 +75,7 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
 /* razones */
 .num-razon{left:110px;top:120px;font-size:84px}
 .nota-razon{left:100px;top:270px;width:820px;min-height:330px;font-size:64px;line-height:1.05;rotate:-1.5deg;display:flex;align-items:center}
-.sticker-razon{position:absolute;left:1250px;top:470px;width:280px;height:280px;display:grid;place-items:center}
+.sticker-razon{position:absolute;left:930px;top:560px;width:250px;height:250px;display:grid;place-items:center}
 .sticker-razon img{max-width:100%;max-height:100%;filter:drop-shadow(0 10px 14px rgb(20 30 70/.3))}
 .sticker-razon img.foto-e{filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 10px 14px rgb(20 30 70/.3))}
 .estrellas{position:absolute;left:100px;right:200px;bottom:40px;display:flex;justify-content:space-between}
@@ -88,7 +97,7 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
 .velo{position:absolute;inset:0;z-index:59;background:rgb(13 35 87/.35);display:none}
 .velo.ver{display:block}
 
-.lluvia{position:absolute;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.lluvia{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .lluvia svg{position:absolute;top:-90px;animation:cae linear forwards}
 @keyframes cae{to{transform:translateY(1000px) rotate(var(--giro,360deg))}}
 
@@ -132,10 +141,13 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
     <p class="maquina" data-in style="left:250px;top:548px;font-size:24px">— edición especial de cumpleaños —</p>
 
     <div class="denim" data-in style="left:960px;top:100px;width:540px;height:700px;rotate:4deg"></div>
-    <img class="pz difuso" data-in="sube" src="img2/e-foto3.webp" alt="Esteban con gorrito de cumpleaños" style="--x:930px;--y:150px;--w:600px">
-    <img class="pz" data-in src="img2/gorro-plata.webp" alt="" style="--x:1100px;--y:40px;--w:260px;--r:24deg">
+    <img class="pz silueta" data-in="aparece" src="img2/esteban3.webp" alt="Esteban con gorrito de cumpleaños" style="--x:975px;--y:240px;--w:520px">
+    <div class="tapa diario" data-in style="--x:930px;--y:800px;--w:620px;--h:140px;--r:-2deg" aria-hidden="true">Hoy se celebra a alguien muy especial. Las fuentes consultadas coinciden: es tierno, consentido y tiene un estilo que no se copia. Se reportan globos, gomitas y peluches de fiesta en todo el lugar. Edición especial de cumpleaños. Hoy se celebra a alguien muy especial. Las fuentes consultadas coinciden: es tierno, consentido y tiene un estilo que no se copia.</div>
+    <span class="cinta" style="--x:1000px;--y:790px;--r:-6deg;--w:120px"></span>
+    <img class="pz" data-in src="img2/glitter-azul1.webp" alt="" style="--x:1380px;--y:770px;--w:80px;--r:12deg">
+    <img class="pz" data-in src="img2/gorro-plata.webp" alt="" style="--x:1105px;--y:58px;--w:250px;--r:24deg">
     <img class="pz mece" data-in src="img2/disco.webp" alt="" style="--x:1440px;--y:20px;--w:150px">
-    <img class="pz" data-in src="img2/corazon-navy.webp" alt="" style="--x:1450px;--y:600px;--w:140px;--r:12deg">
+    <img class="pz" data-in src="img2/corazon-navy.webp" alt="" style="--x:1395px;--y:560px;--w:180px;--r:12deg">
     <img class="pz" data-in src="img2/destello2.webp" alt="" style="--x:900px;--y:110px;--w:100px">
     <img class="pz" data-in src="img2/pinguinos.webp" alt="" style="--x:520px;--y:640px;--w:290px;--r:-4deg">
     <img class="pz" data-in src="img2/p-osito-azul.webp" alt="" style="--x:800px;--y:560px;--w:150px;--r:6deg">
@@ -158,7 +170,8 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
     <img class="pz" data-in="sube" src="img2/p-conejitos.webp" alt="" style="--x:30px;--y:610px;--w:250px;--r:4deg">
     <img class="pz" data-in="sube" src="img2/p-pinguinos-globos.webp" alt="" style="--x:270px;--y:640px;--w:280px">
     <img class="pz" data-in="sube" src="img2/p-torta-peluche.webp" alt="" style="--x:520px;--y:700px;--w:150px;--r:-4deg">
-    <img class="pz difuso" data-in="sube" src="img2/e-foto7.webp" alt="Esteban con gorra" style="--x:650px;--y:520px;--w:330px">
+    <img class="pz silueta" data-in="aparece" src="img2/esteban7.webp" alt="Esteban con gorra" style="--x:665px;--y:555px;--w:300px">
+    <div class="tapa kraft2" data-in style="--x:640px;--y:830px;--w:350px;--h:90px;--r:2deg" aria-hidden="true"></div>
     <img class="pz" data-in src="img2/gorro-plata.webp" alt="" style="--x:830px;--y:515px;--w:115px;--r:42deg">
     <img class="pz" data-in="sube" src="img2/torta-pisos.webp" alt="" style="--x:920px;--y:650px;--w:190px">
     <img class="pz" data-in="sube" src="img2/p-abrazo.webp" alt="" style="--x:1090px;--y:620px;--w:250px;--r:5deg">
@@ -176,7 +189,9 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
     <p class="mano" data-in style="left:800px;top:400px;font-size:150px;color:var(--rojo);rotate:-5deg;line-height:1">me gustas</p>
     <img class="pz" data-in src="img2/pinguinos.webp" alt="" style="--x:120px;--y:560px;--w:330px;--r:3deg">
     <img class="pz" data-in src="img2/favorite-person.webp" alt="" style="--x:450px;--y:690px;--w:290px;--r:-6deg">
-    <img class="pz difuso" data-in src="img2/e-foto5.webp" alt="Esteban en un concierto" style="--x:1130px;--y:390px;--w:430px">
+    <img class="pz silueta" data-in="aparece" src="img2/esteban5.webp" alt="Esteban en un concierto" style="--x:1320px;--y:400px;--w:270px">
+    <div class="tapa diario" data-in style="--x:1140px;--y:790px;--w:470px;--h:130px;--r:3deg" aria-hidden="true">Hoy se celebra a alguien muy especial. Las fuentes consultadas coinciden: es tierno, consentido y tiene un estilo que no se copia. Se reportan globos, gomitas y peluches de fiesta en todo el lugar. Edición especial de cumpleaños. Hoy se celebra a alguien muy especial. Las fuentes consultadas coinciden: es tierno, consentido y tiene un estilo que no se copia.</div>
+    <img class="pz" data-in src="img2/corazon-celeste2.webp" alt="" style="--x:1190px;--y:735px;--w:110px;--r:-12deg">
     
     <img class="pz" data-in src="img2/p-osito-azul.webp" alt="" style="--x:790px;--y:590px;--w:140px;--r:-4deg">
     <img class="pz" data-in src="img2/beso-azul.webp" alt="" style="--x:1400px;--y:80px;--w:170px;--r:-10deg">
@@ -197,7 +212,9 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
     <div class="denim" style="left:1010px;top:110px;width:520px;height:640px;rotate:3deg"></div>
     <img class="pz" src="img2/beso-azul2.webp" alt="" style="--x:120px;--y:640px;--w:150px;--r:-10deg">
     <img class="pz" src="img2/corazon-celeste2.webp" alt="" style="--x:830px;--y:600px;--w:110px;--r:12deg">
-    <img class="pz difuso" id="fotoRazon" src="img2/e-foto1.webp" alt="Foto de Esteban" style="--x:990px;--y:80px;--w:560px">
+    <div class="foto-razon"><img class="silueta" id="fotoRazon" src="img2/esteban1.webp" alt="Foto de Esteban"></div>
+    <div class="tapa diario" style="--x:960px;--y:735px;--w:660px;--h:180px;--r:-1.5deg" aria-hidden="true">Hoy se celebra a alguien muy especial. Las fuentes consultadas coinciden: es tierno, consentido y tiene un estilo que no se copia. Se reportan globos, gomitas y peluches de fiesta en todo el lugar. Edición especial de cumpleaños. Hoy se celebra a alguien muy especial. Las fuentes consultadas coinciden: es tierno, consentido y tiene un estilo que no se copia.</div>
+    <span class="cinta" style="--x:1040px;--y:728px;--r:-8deg;--w:130px"></span>
     <div class="sticker-razon" id="stickerRazon"><img alt=""></div>
     <div class="estrellas" id="estrellas"></div>
   </section>
@@ -231,8 +248,10 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
   <!-- 6 · FINAL -->
   <section class="slide" aria-label="Final: my boy, love you">
     <div class="denim" data-in style="left:880px;top:70px;width:620px;height:700px;rotate:-3deg"></div>
-    <img class="pz difuso" data-in="sube" src="img2/e-foto1.webp" alt="Esteban con camisa verde" style="--x:880px;--y:120px;--w:620px">
-    <img class="pz" data-in src="img2/gorro-plata.webp" alt="" style="--x:1010px;--y:150px;--w:200px;--r:18deg">
+    <img class="pz silueta" data-in="aparece" src="img2/esteban1.webp" alt="Esteban con camisa verde" style="--x:900px;--y:170px;--w:560px">
+    <div class="tapa" data-in style="--x:870px;--y:770px;--w:660px;--h:150px;--r:-1deg" aria-hidden="true"></div>
+    <img class="pz" data-in src="img2/glitter-plata.webp" alt="" style="--x:900px;--y:760px;--w:80px;--r:-10deg">
+    <img class="pz" data-in src="img2/gorro-plata.webp" alt="" style="--x:985px;--y:30px;--w:190px;--r:16deg">
     <img class="pz" data-in src="img2/R-m.webp" alt="" style="--x:120px;--y:120px;--w:120px;--r:-6deg">
     <img class="pz" data-in src="img2/R-Y.webp" alt="" style="--x:245px;--y:105px;--w:78px;--r:5deg">
     <img class="pz" data-in src="img2/R-B.webp" alt="" style="--x:360px;--y:110px;--w:95px;--r:-3deg">
@@ -408,6 +427,11 @@ function llover(n = 24) {
 function entrar(slide) {
   if (reduce) return;
   $$("[data-in], .ransom .l", slide).forEach((el, i) => {
+    if (el.dataset.in === "aparece") {
+      el.animate([{ opacity: 0, transform: "translateY(60px) scale(.96)", filter: "blur(14px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }],
+        { duration: 1100, delay: 150, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
+      return;
+    }
     const sube = el.dataset.in === "sube";
     const k = sube
       ? [{ transform: "translateY(520px)", opacity: 0 }, { transform: "none", opacity: 1 }]
@@ -452,7 +476,7 @@ function mostrarRazon(i, animar = true) {
   nota.textContent = RAZONES[i];
   const img = STICKERS[i];
   stkImg.src = `img2/${img}.webp`;
-  $("#fotoRazon").src = `img2/e-foto${(i % 7) + 1}.webp`;
+  $("#fotoRazon").src = `img2/esteban${(i % 7) + 1}.webp`;
   stk.style.rotate = (i % 2 ? 5 : -5) + "deg";
   $$("i", estrellas).forEach((e, k) => e.classList.toggle("on", k <= i));
   if (reduce || !animar) return;
