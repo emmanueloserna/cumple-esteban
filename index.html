@@ -106,6 +106,14 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
 .estrellas i.on:nth-child(3n){background:var(--denim)}
 
 /* frasco */
+.monton,.flotan{position:absolute;inset:0;pointer-events:none}
+.monton svg,.flotan svg,.salto{position:absolute;filter:drop-shadow(0 4px 4px rgb(20 30 70/.28))}
+.flotan svg{animation:flota var(--d,4s) ease-in-out var(--dl,0s) infinite alternate}
+@keyframes flota{to{translate:0 -18px;rotate:var(--g,12deg)}}
+.frasco{animation:invita 3.2s ease-in-out infinite}
+@keyframes invita{0%,82%,100%{rotate:0deg}86%{rotate:-3deg}90%{rotate:3deg}94%{rotate:-1.5deg}}
+@media (prefers-reduced-motion:reduce){.flotan svg,.frasco{animation:none}}
+
 .frasco{position:absolute;left:600px;top:250px;width:400px;height:530px;border:0;background:none;padding:0;cursor:pointer}
 .frasco:focus-visible{outline:4px dashed var(--navy);outline-offset:10px;border-radius:40px}
 .frasco svg.vidrio{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
@@ -142,7 +150,7 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
   <!-- 1 · PORTADA -->
   <section class="slide activa" aria-label="Portada: feliz cumple, Esteban">
     <img class="pz mece" data-in src="img2/globos-plata.webp" alt="" style="--x:-60px;--y:-70px;--w:250px;--r:-8deg">
-    <div class="periodico" style="left:40px;top:640px;width:470px;height:300px;rotate:2deg" aria-hidden="true">Hoy se celebra la llegada al mundo de alguien que hace todo más bonito. Las fuentes consultadas coinciden: sonrisa peligrosa, estilo propio y una forma de mirar que desarma. Los vecinos reportan globos, gomitas y una fiesta que no piensa terminar temprano. Se recomienda abrazarlo varias veces durante el día y recordarle lo mucho que se le quiere. Edición especial de cumpleaños. Hoy se celebra la llegada al mundo de alguien que hace todo más bonito. Las fuentes consultadas coinciden: sonrisa peligrosa, estilo propio y una forma de mirar que desarma.</div>
+    <div class="periodico" style="left:40px;top:640px;width:470px;height:300px;rotate:2deg" aria-hidden="true">Hoy se celebra a alguien muy especial. Las fuentes consultadas coinciden: es tierno, consentido y tiene un estilo que no se copia. Se reportan globos, gomitas y peluches de fiesta en todo el lugar. Sus mensajes, dicen, alegran cualquier día. Edición especial de cumpleaños. Hoy se celebra a alguien muy especial. Las fuentes consultadas coinciden: es tierno, consentido y tiene un estilo que no se copia. Se reportan globos, gomitas y peluches de fiesta en todo el lugar.</div>
 
     <p class="mano" data-in style="left:200px;top:105px;font-size:118px;color:var(--rojo);rotate:-5deg;line-height:1">feliz cumple,</p>
 
@@ -252,7 +260,9 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
         <text x="200" y="336" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="40" fill="#0d2357" transform="rotate(-4 200 325)">para ti</text>
       </svg>
     </button>
-    <p class="mano" style="left:600px;top:800px;font-size:32px;color:var(--navy)">tócalo · sale un papelito distinto cada vez</p>
+    <div class="monton" id="monton" aria-hidden="true"></div>
+    <div class="flotan" id="flotan" aria-hidden="true"></div>
+    <p class="mano" style="left:610px;top:838px;font-size:32px;color:var(--navy)">tócalo · sale un papelito distinto cada vez</p>
     <img class="pz" data-in src="img2/p-abrazo.webp" alt="" style="--x:200px;--y:420px;--w:320px;--r:-6deg">
     <img class="pz" data-in src="img2/p-pinguinos-rosa.webp" alt="" style="--x:1090px;--y:420px;--w:260px;--r:5deg">
     <img class="pz" data-in src="img2/osito.webp" alt="" style="--x:60px;--y:120px;--w:200px;--r:-8deg">
@@ -425,12 +435,47 @@ function gusanito(c1, c2, size) {
 }
 const dulce = () => Math.random() < .6 ? osito(elegir(DULCES), azar(34, 58)) : gusanito(elegir(DULCES), elegir(DULCES), azar(70, 110));
 const dentro = $("#dentro");
-for (let i = 0; i < 40; i++) {
+for (let i = 0; i < 120; i++) {
   const w = document.createElement("div"); w.innerHTML = dulce();
-  const s = w.firstElementChild;
-  s.style.left = azar(-10, 80) + "%"; s.style.top = azar(10, 90) + "%"; s.style.rotate = azar(-70, 70) + "deg";
-  dentro.append(s);
+  const g = w.firstElementChild;
+  g.style.left = azar(-12, 82) + "%"; g.style.top = (96 - Math.pow(i / 120, .8) * 86 + azar(-4, 4)) + "%"; g.style.rotate = azar(-80, 80) + "deg";
+  dentro.append(g);
 }
+/* montón regado al pie del frasco y gomitas que flotan alrededor */
+const monton = $("#monton"), flotan = $("#flotan");
+function pegar(capa, x, y, html) {
+  const w = document.createElement("div"); w.innerHTML = html;
+  const g = w.firstElementChild;
+  g.style.left = x + "px"; g.style.top = y + "px"; g.style.rotate = azar(-90, 90) + "deg";
+  capa.append(g);
+  return g;
+}
+for (let i = 0; i < 46; i++) {
+  const lado = Math.random() < .5 ? -1 : 1, lejos = Math.pow(Math.random(), 1.6);
+  pegar(monton, 800 + lado * (60 + lejos * 330) - 30, 735 + azar(-12, 30) + lejos * 18, dulce());
+}
+[[470, 300], [1045, 225], [455, 560], [1080, 545], [985, 655], [575, 670], [1180, 770], [380, 790]].forEach(([x, y], k) => {
+  const g = pegar(flotan, x, y, k % 3 ? osito(elegir(DULCES), azar(56, 78)) : gusanito(elegir(DULCES), elegir(DULCES), azar(110, 140)));
+  g.style.setProperty("--d", azar(2.8, 4.6) + "s"); g.style.setProperty("--dl", -azar(0, 3) + "s"); g.style.setProperty("--g", azar(-25, 25) + "deg");
+});
+/* al tocar: saltan gomitas por la boca del frasco */
+function saltarGomitas(n = 16) {
+  if (reduce) return;
+  const slide = $("#frasco");
+  for (let i = 0; i < n; i++) {
+    const w = document.createElement("div"); w.innerHTML = dulce();
+    const g = w.firstElementChild; g.classList.add("salto");
+    g.style.left = "780px"; g.style.top = "280px";
+    slide.append(g);
+    const dx = azar(-460, 460), alto = azar(160, 340), giro = azar(-720, 720);
+    g.animate([
+      { transform: "translate(0,0) rotate(0) scale(.4)", opacity: 0 },
+      { transform: `translate(${dx * .5}px,${-alto}px) rotate(${giro * .5}deg) scale(1.1)`, opacity: 1, offset: .35 },
+      { transform: `translate(${dx}px,${azar(380, 560)}px) rotate(${giro}deg) scale(1)`, opacity: 0 }
+    ], { duration: azar(1300, 1900), delay: i * 35, easing: "cubic-bezier(.3,.6,.5,1)" }).finished.then(() => g.remove());
+  }
+}
+
 const lluvia = $("#lluvia");
 function llover(n = 24) {
   if (reduce) return;
@@ -574,6 +619,7 @@ function sacarPapel(e) {
     $("#btnFrasco").animate([{ rotate: "0deg" }, { rotate: "-7deg" }, { rotate: "6deg" }, { rotate: "-3deg" }, { rotate: "0deg" }], { duration: 480 });
     papel.animate([{ transform: "translateY(300px) scale(.2) rotate(25deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 650, easing: "cubic-bezier(.2,1.6,.4,1)", composite: "add" });
     llover(8);
+    saltarGomitas();
   }
   $("#otro").focus();
 }
