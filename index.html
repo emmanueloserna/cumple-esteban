@@ -31,6 +31,7 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
 
 .pz{position:absolute;left:var(--x);top:var(--y);width:var(--w);rotate:var(--r,0deg);height:auto;filter:drop-shadow(0 6px 7px rgb(20 30 70/.28));pointer-events:none}
 .borde{filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 8px 10px rgb(20 30 70/.3))}
+.difuso{filter:saturate(.92) contrast(1.03);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 46%,#000 52%,rgb(0 0 0/.6) 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 46%,#000 52%,rgb(0 0 0/.6) 72%,transparent 100%)}
 .mece{animation:mece 5s ease-in-out infinite}
 @keyframes mece{50%{translate:0 -10px}}
 
@@ -65,7 +66,7 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
 /* razones */
 .num-razon{left:110px;top:120px;font-size:84px}
 .nota-razon{left:100px;top:270px;width:820px;min-height:330px;font-size:64px;line-height:1.05;rotate:-1.5deg;display:flex;align-items:center}
-.sticker-razon{position:absolute;left:1040px;top:170px;width:440px;height:540px;display:grid;place-items:center}
+.sticker-razon{position:absolute;left:1250px;top:470px;width:280px;height:280px;display:grid;place-items:center}
 .sticker-razon img{max-width:100%;max-height:100%;filter:drop-shadow(0 10px 14px rgb(20 30 70/.3))}
 .sticker-razon img.foto-e{filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 10px 14px rgb(20 30 70/.3))}
 .estrellas{position:absolute;left:100px;right:200px;bottom:40px;display:flex;justify-content:space-between}
@@ -79,7 +80,7 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
 .frasco svg.vidrio{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .frasco .dentro{position:absolute;left:12%;right:12%;top:24%;bottom:5%;overflow:hidden;border-radius:0 0 50px 50px}
 .frasco .dentro svg{position:absolute}
-.papel{left:50%;top:50%;width:720px;translate:-50% -50%;rotate:-2deg;z-index:60;display:none;font-size:58px;line-height:1.05;min-height:300px;padding:44px 56px 40px}
+.papel{left:50%;top:50%;width:760px;translate:-50% -50%;rotate:-2deg;z-index:60;display:none;font-size:58px;line-height:1.05;min-height:300px;padding:44px 56px 40px}
 .papel.ver{display:block}
 .papel .n{font-family:"Special Elite";font-size:22px;color:var(--navy);margin-bottom:10px}
 .papel button{margin-top:22px;font:700 28px var(--mano);background:var(--navy);color:#fff;border:0;border-radius:99px;padding:10px 26px;cursor:pointer}
@@ -131,13 +132,13 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
     <p class="maquina" data-in style="left:250px;top:548px;font-size:24px">— edición especial de cumpleaños —</p>
 
     <div class="denim" data-in style="left:960px;top:100px;width:540px;height:700px;rotate:4deg"></div>
-    <img class="pz borde" data-in="sube" src="img2/esteban3.webp" alt="Esteban con gorrito de cumpleaños" style="--x:990px;--y:285px;--w:490px">
-    <img class="pz" data-in src="img2/gorro-plata.webp" alt="" style="--x:1090px;--y:122px;--w:270px;--r:24deg">
+    <img class="pz difuso" data-in="sube" src="img2/e-foto3.webp" alt="Esteban con gorrito de cumpleaños" style="--x:930px;--y:150px;--w:600px">
+    <img class="pz" data-in src="img2/gorro-plata.webp" alt="" style="--x:1100px;--y:40px;--w:260px;--r:24deg">
     <img class="pz mece" data-in src="img2/disco.webp" alt="" style="--x:1440px;--y:20px;--w:150px">
     <img class="pz" data-in src="img2/corazon-navy.webp" alt="" style="--x:1450px;--y:600px;--w:140px;--r:12deg">
     <img class="pz" data-in src="img2/destello2.webp" alt="" style="--x:900px;--y:110px;--w:100px">
     <img class="pz" data-in src="img2/pinguinos.webp" alt="" style="--x:520px;--y:640px;--w:290px;--r:-4deg">
-    <img class="pz" data-in src="img2/perro1.webp" alt="" style="--x:790px;--y:620px;--w:200px;--r:6deg">
+    <img class="pz" data-in src="img2/p-osito-azul.webp" alt="" style="--x:800px;--y:560px;--w:150px;--r:6deg">
     <p class="mano" style="left:290px;top:600px;font-size:32px;color:var(--rojo);rotate:-3deg">toca para empezar →</p>
   </section>
 
@@ -153,16 +154,16 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
     <img class="pz" data-in src="img2/glitter-azul1.webp" alt="" style="--x:300px;--y:250px;--w:70px;--r:-14deg">
     <img class="pz" data-in src="img2/estrella-plata.webp" alt="" style="--x:1050px;--y:420px;--w:100px;--r:12deg">
 
-    <img class="pz" data-in="sube" src="img2/perro3.webp" alt="" style="--x:20px;--y:320px;--w:230px;--r:-6deg">
-    <img class="pz" data-in="sube" src="img2/gato4.webp" alt="" style="--x:60px;--y:600px;--w:240px;--r:4deg">
-    <img class="pz" data-in="sube" src="img2/perro4.webp" alt="" style="--x:290px;--y:620px;--w:230px">
-    <img class="pz" data-in="sube" src="img2/gato3.webp" alt="" style="--x:500px;--y:650px;--w:210px;--r:-4deg">
-    <img class="pz borde" data-in="sube" src="img2/esteban7.webp" alt="Esteban con gorra" style="--x:690px;--y:570px;--w:250px">
+    <img class="pz" data-in="sube" src="img2/p-osito-gafas.webp" alt="" style="--x:60px;--y:300px;--w:130px;--r:-6deg">
+    <img class="pz" data-in="sube" src="img2/p-conejitos.webp" alt="" style="--x:30px;--y:610px;--w:250px;--r:4deg">
+    <img class="pz" data-in="sube" src="img2/p-pinguinos-globos.webp" alt="" style="--x:270px;--y:640px;--w:280px">
+    <img class="pz" data-in="sube" src="img2/p-torta-peluche.webp" alt="" style="--x:520px;--y:700px;--w:150px;--r:-4deg">
+    <img class="pz difuso" data-in="sube" src="img2/e-foto7.webp" alt="Esteban con gorra" style="--x:650px;--y:520px;--w:330px">
     <img class="pz" data-in src="img2/gorro-plata.webp" alt="" style="--x:830px;--y:515px;--w:115px;--r:42deg">
     <img class="pz" data-in="sube" src="img2/torta-pisos.webp" alt="" style="--x:920px;--y:650px;--w:190px">
-    <img class="pz" data-in="sube" src="img2/perro6.webp" alt="" style="--x:1090px;--y:630px;--w:220px;--r:5deg">
-    <img class="pz" data-in="sube" src="img2/gato5.webp" alt="" style="--x:1310px;--y:560px;--w:230px;--r:-5deg">
-    <img class="pz" data-in="sube" src="img2/perro5.webp" alt="" style="--x:1380px;--y:270px;--w:200px;--r:6deg">
+    <img class="pz" data-in="sube" src="img2/p-abrazo.webp" alt="" style="--x:1090px;--y:620px;--w:250px;--r:5deg">
+    <img class="pz" data-in="sube" src="img2/p-pinguinos-rosa.webp" alt="" style="--x:1350px;--y:580px;--w:210px;--r:-5deg">
+    <img class="pz" data-in="sube" src="img2/p-conejo-torta.webp" alt="" style="--x:1370px;--y:280px;--w:210px;--r:6deg">
   </section>
 
   <!-- 3 · 26 RAZONES -->
@@ -175,9 +176,9 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
     <p class="mano" data-in style="left:800px;top:400px;font-size:150px;color:var(--rojo);rotate:-5deg;line-height:1">me gustas</p>
     <img class="pz" data-in src="img2/pinguinos.webp" alt="" style="--x:120px;--y:560px;--w:330px;--r:3deg">
     <img class="pz" data-in src="img2/favorite-person.webp" alt="" style="--x:450px;--y:690px;--w:290px;--r:-6deg">
-    <figure class="foto" data-in style="--x:1220px;--y:440px;--w:280px;--r:7deg;--pos:50% 25%"><img src="fotos/foto5.jpg" alt="Esteban en un concierto"><figcaption>mi persona favorita</figcaption></figure>
-    <span class="cinta" style="--x:1290px;--y:425px;--r:-8deg"></span>
-    <img class="pz" data-in src="img2/gato6.webp" alt="" style="--x:740px;--y:600px;--w:220px;--r:-4deg">
+    <img class="pz difuso" data-in src="img2/e-foto5.webp" alt="Esteban en un concierto" style="--x:1130px;--y:390px;--w:430px">
+    
+    <img class="pz" data-in src="img2/p-osito-azul.webp" alt="" style="--x:790px;--y:590px;--w:140px;--r:-4deg">
     <img class="pz" data-in src="img2/beso-azul.webp" alt="" style="--x:1400px;--y:80px;--w:170px;--r:-10deg">
     <img class="pz" data-in src="img2/destello2.webp" alt="" style="--x:1100px;--y:70px;--w:110px">
     <img class="pz" data-in src="img2/glitter-plata2.webp" alt="" style="--x:1000px;--y:560px;--w:100px;--r:10deg">
@@ -196,6 +197,7 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
     <div class="denim" style="left:1010px;top:110px;width:520px;height:640px;rotate:3deg"></div>
     <img class="pz" src="img2/beso-azul2.webp" alt="" style="--x:120px;--y:640px;--w:150px;--r:-10deg">
     <img class="pz" src="img2/corazon-celeste2.webp" alt="" style="--x:830px;--y:600px;--w:110px;--r:12deg">
+    <img class="pz difuso" id="fotoRazon" src="img2/e-foto1.webp" alt="Foto de Esteban" style="--x:990px;--y:80px;--w:560px">
     <div class="sticker-razon" id="stickerRazon"><img alt=""></div>
     <div class="estrellas" id="estrellas"></div>
   </section>
@@ -216,8 +218,8 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
       </svg>
     </button>
     <p class="mano" style="left:600px;top:800px;font-size:32px;color:var(--navy)">tócalo · sale un papelito distinto cada vez</p>
-    <img class="pz" data-in src="img2/perro2.webp" alt="" style="--x:220px;--y:430px;--w:300px;--r:-6deg">
-    <img class="pz" data-in src="img2/gato2.webp" alt="" style="--x:1070px;--y:450px;--w:320px;--r:5deg">
+    <img class="pz" data-in src="img2/p-abrazo.webp" alt="" style="--x:200px;--y:420px;--w:320px;--r:-6deg">
+    <img class="pz" data-in src="img2/p-pinguinos-rosa.webp" alt="" style="--x:1090px;--y:420px;--w:260px;--r:5deg">
     <img class="pz" data-in src="img2/osito.webp" alt="" style="--x:60px;--y:120px;--w:200px;--r:-8deg">
     <img class="pz" data-in src="img2/corazon-besos.webp" alt="" style="--x:1300px;--y:110px;--w:210px;--r:10deg">
     <img class="pz" data-in src="img2/glitter-azul3.webp" alt="" style="--x:1040px;--y:200px;--w:90px">
@@ -229,8 +231,8 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
   <!-- 6 · FINAL -->
   <section class="slide" aria-label="Final: my boy, love you">
     <div class="denim" data-in style="left:880px;top:70px;width:620px;height:700px;rotate:-3deg"></div>
-    <img class="pz borde" data-in="sube" src="img2/esteban1.webp" alt="Esteban con camisa verde" style="--x:940px;--y:200px;--w:520px">
-    <img class="pz" data-in src="img2/gorro-plata.webp" alt="" style="--x:1010px;--y:50px;--w:220px;--r:22deg">
+    <img class="pz difuso" data-in="sube" src="img2/e-foto1.webp" alt="Esteban con camisa verde" style="--x:880px;--y:120px;--w:620px">
+    <img class="pz" data-in src="img2/gorro-plata.webp" alt="" style="--x:1010px;--y:150px;--w:200px;--r:18deg">
     <img class="pz" data-in src="img2/R-m.webp" alt="" style="--x:120px;--y:120px;--w:120px;--r:-6deg">
     <img class="pz" data-in src="img2/R-Y.webp" alt="" style="--x:245px;--y:105px;--w:78px;--r:5deg">
     <img class="pz" data-in src="img2/R-B.webp" alt="" style="--x:360px;--y:110px;--w:95px;--r:-3deg">
@@ -247,9 +249,9 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
     <img class="pz mece" data-in src="img2/globos-navy.webp" alt="" style="--x:1400px;--y:-40px;--w:210px">
     <img class="pz" data-in src="img2/beso-rojo.webp" alt="" style="--x:700px;--y:110px;--w:150px;--r:10deg">
     <img class="pz" data-in src="img2/favorite-person.webp" alt="" style="--x:1180px;--y:710px;--w:290px;--r:-4deg">
-    <img class="pz" data-in src="img2/gato6.webp" alt="" style="--x:50px;--y:630px;--w:230px;--r:-5deg">
-    <img class="pz" data-in src="img2/perro1.webp" alt="" style="--x:290px;--y:660px;--w:200px;--r:5deg">
-    <img class="pz" data-in src="img2/gato1.webp" alt="" style="--x:830px;--y:650px;--w:180px;--r:-3deg">
+    <img class="pz" data-in src="img2/p-conejitos.webp" alt="" style="--x:40px;--y:620px;--w:240px;--r:-5deg">
+    <img class="pz" data-in src="img2/p-osito-azul.webp" alt="" style="--x:300px;--y:640px;--w:140px;--r:5deg">
+    <img class="pz" data-in src="img2/p-torta-peluche.webp" alt="" style="--x:850px;--y:690px;--w:150px;--r:-3deg">
     <img class="pz" data-in src="img2/estrella-cromada.webp" alt="" style="--x:840px;--y:40px;--w:100px;--r:-12deg">
     <img class="pz" data-in src="img2/destello2.webp" alt="" style="--x:30px;--y:30px;--w:100px">
   </section>
@@ -268,34 +270,66 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
 
 <script type="module">
 const RAZONES = [
-  "Porque contigo todo se siente más fácil.",
-  "Por cómo me miras.",
-  "Porque tu risa me arregla el día.",
-  "Porque eres lindo hasta recién levantado.",
+  "Porque eres demasiado tierno.",
+  "Porque eres especial, y se nota desde el primer mensaje.",
+  "Por todos los mensajes bonitos que me escribes.",
+  "Porque eres un mimado, y te queda bien.",
+  "Porque me sacas una sonrisa sin estar cerca.",
+  "Porque tus mensajes me alegran el día.",
+  "Porque eres atento hasta en lo más pequeño.",
   "Porque tienes un estilo que nadie tiene.",
-  "Porque contigo puedo ser yo.",
-  "Porque me escuchas de verdad.",
-  "Por tus abrazos.",
-  "Porque haces especiales los días normales.",
-  "Porque tienes paciencia conmigo.",
-  "Porque te quedan bien hasta las gafas de sol de noche.",
-  "Porque me haces reír cuando menos quiero.",
-  "Porque eres valiente.",
-  "Por tu forma de ver el mundo.",
-  "Porque contigo el plan más simple es el mejor.",
-  "Porque me cuidas.",
-  "Porque siempre tienes algo bonito que decir.",
-  "Por la paz que me das.",
-  "Porque eres tú, sin filtros.",
-  "Porque me inspiras a ser mejor.",
-  "Porque contigo el tiempo pasa volando.",
-  "Porque tu voz me calma.",
-  "Porque eres más tierno que todos estos perritos y gatitos.",
-  "Porque me haces sentir en casa.",
-  "Porque cada día descubro algo nuevo de ti.",
-  "Porque te quiero, y ya. Eso basta."
+  "Porque te quedan bien las gafas de sol hasta de noche.",
+  "Porque escribes bonito.",
+  "Porque hablar contigo es fácil.",
+  "Porque esperar tu mensaje siempre vale la pena.",
+  "Porque eres dulce sin intentarlo.",
+  "Porque eres más tierno que todos estos peluches.",
+  "Porque me haces sentir importante.",
+  "Porque tienes una energía bonita.",
+  "Porque eres auténtico.",
+  "Porque cada conversación contigo se siente distinta.",
+  "Porque eres de los que se hacen querer.",
+  "Porque te encanta que te consientan, y te lo mereces.",
+  "Porque eres lindo, y lo sabes.",
+  "Porque me das curiosidad de conocerte más.",
+  "Porque haces bonitos los días normales.",
+  "Porque tienes un corazón bonito.",
+  "Porque contigo todo se siente ligero.",
+  "Porque eres tú, y ya. Eso basta."
 ];
-const STICKERS = ["perro1","esteban1","gato1","esteban3","perro3","esteban2","gato3","pinguinos","perro4","esteban7","gato5","esteban4","perro6","gato4","esteban6","perro2","osito","esteban5","gato2","perro5","esteban2","gato6","perro3","esteban1","corazon-navy2","esteban3"];
+const FRASES = [
+  "Hoy no tienes que poder con todo. Con un pasito basta.",
+  "Los días grises también pasan. Tú te quedas.",
+  "Respira hondo: lo estás haciendo mejor de lo que crees.",
+  "Eres más fuerte que este día feo.",
+  "Date permiso de ir despacio hoy.",
+  "Alguien por ahí está pensando en ti y sonriendo.",
+  "Mereces cosas bonitas, también hoy.",
+  "Tómate un agüita, ponte tu canción favorita y vuelve a intentar.",
+  "No eres lo que te salió mal. Eres todo lo que sigues intentando.",
+  "Hasta el cielo más gris tiene un pedacito azul.",
+  "Eres de las personas que hacen el mundo un poquito más bonito.",
+  "Lo que hoy pesa, mañana se va a sentir más liviano.",
+  "Mímate un poquito hoy: te lo ganaste.",
+  "Tu brillo no se apaga por un mal día.",
+  "Está bien no estar bien. Abrázate fuerte.",
+  "Vas a mirar este día y vas a decir: lo logré.",
+  "Eres suficiente, tal como eres.",
+  "Cada día que sigues adelante es una pequeña victoria.",
+  "Las cosas buenas también vienen en camino para ti.",
+  "Hoy toca ser tierno contigo mismo.",
+  "No hay prisa. Tu ritmo también es válido.",
+  "Una gomita, una siesta y un nuevo intento.",
+  "Eres más valiente de lo que te das crédito.",
+  "Sonríe aunque sea chiquito: te queda lindo.",
+  "Tu historia todavía tiene capítulos muy bonitos.",
+  "Lo que sientes es válido, y también va a pasar.",
+  "Hoy mereces paciencia, sobre todo la tuya.",
+  "Eres luz, incluso en los días nublados.",
+  "Descansar también es avanzar.",
+  "Acuérdate de todo lo que ya superaste. Esto también."
+];
+const STICKERS = ["p-osito-azul","p-abrazo","p-conejo-torta","pinguinos","p-osito-gafas","p-pinguinos-globos","p-conejitos","p-torta-peluche","p-pinguinos-rosa","osito","regalo","corazon-navy2","p-abrazo","p-osito-azul","p-pinguinos-globos","p-conejo-torta","corazon-celeste","p-conejitos","p-osito-gafas","p-pinguinos-rosa","p-torta-peluche","pinguinos","regalo","p-abrazo","corazon-navy","p-osito-azul"];
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (s, el = document) => el.querySelector(s);
@@ -418,12 +452,13 @@ function mostrarRazon(i, animar = true) {
   nota.textContent = RAZONES[i];
   const img = STICKERS[i];
   stkImg.src = `img2/${img}.webp`;
-  stkImg.className = img.startsWith("esteban") ? "foto-e" : "";
+  $("#fotoRazon").src = `img2/e-foto${(i % 7) + 1}.webp`;
   stk.style.rotate = (i % 2 ? 5 : -5) + "deg";
   $$("i", estrellas).forEach((e, k) => e.classList.toggle("on", k <= i));
   if (reduce || !animar) return;
   $$(".l", numRazon).forEach((l, k) => l.animate([{ transform: "scale(1.8) rotate(20deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 450, delay: k * 60, easing: "cubic-bezier(.2,1.6,.4,1)", fill: "backwards", composite: "add" }));
   nota.animate([{ transform: "translateX(-60px) rotate(-6deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 550, easing: "cubic-bezier(.22,1,.36,1)", composite: "add" });
+  $("#fotoRazon").animate([{ opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0)" }], { duration: 600, easing: "ease-out" });
   stk.animate([{ transform: "scale(1.5) rotate(18deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 520, easing: "cubic-bezier(.2,1.6,.4,1)", composite: "add" });
   if (i === RAZONES.length - 1) llover(30);
 }
@@ -459,13 +494,20 @@ addEventListener("touchend", e => {
 });
 
 /* papelitos al azar */
-let ultimo = -1;
+const BOLSA = "frasco-esteban";
+function siguienteFrase() {
+  let bolsa = [];
+  try { bolsa = JSON.parse(localStorage.getItem(BOLSA)) || []; } catch { bolsa = []; }
+  if (!bolsa.length) bolsa = FRASES.map((_, k) => k).sort(() => Math.random() - .5);
+  const i = bolsa.shift();
+  try { localStorage.setItem(BOLSA, JSON.stringify(bolsa)); } catch { /* sin almacenamiento: igual funciona en la sesión */ }
+  return i;
+}
 function sacarPapel(e) {
   e?.stopPropagation();
-  let i; do { i = Math.floor(Math.random() * RAZONES.length); } while (i === ultimo);
-  ultimo = i;
-  $("#papelN").textContent = `razón #${i + 1}`;
-  $("#papelT").textContent = RAZONES[i];
+  const i = siguienteFrase();
+  $("#papelN").textContent = `papelito #${i + 1} de ${FRASES.length}`;
+  $("#papelT").textContent = FRASES[i];
   papel.classList.add("ver"); velo.classList.add("ver");
   if (!reduce) {
     $("#btnFrasco").animate([{ rotate: "0deg" }, { rotate: "-7deg" }, { rotate: "6deg" }, { rotate: "-3deg" }, { rotate: "0deg" }], { duration: 480 });
