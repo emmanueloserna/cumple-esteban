@@ -107,18 +107,18 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
 
 /* frasco */
 .monton,.flotan{position:absolute;inset:0;pointer-events:none}
-.monton svg,.flotan svg,.salto{position:absolute;filter:drop-shadow(0 4px 4px rgb(20 30 70/.28))}
-.flotan svg{animation:flota var(--d,4s) ease-in-out var(--dl,0s) infinite alternate}
+.monton img,.flotan img,.salto{position:absolute;filter:drop-shadow(0 4px 4px rgb(20 30 70/.28))}
+.flotan img{animation:flota var(--d,4s) ease-in-out var(--dl,0s) infinite alternate}
 @keyframes flota{to{translate:0 -18px;rotate:var(--g,12deg)}}
 .frasco{animation:invita 3.2s ease-in-out infinite}
 @keyframes invita{0%,82%,100%{rotate:0deg}86%{rotate:-3deg}90%{rotate:3deg}94%{rotate:-1.5deg}}
-@media (prefers-reduced-motion:reduce){.flotan svg,.frasco{animation:none}}
+@media (prefers-reduced-motion:reduce){.flotan img,.frasco{animation:none}}
 
 .frasco{position:absolute;left:600px;top:250px;width:400px;height:530px;border:0;background:none;padding:0;cursor:pointer}
 .frasco:focus-visible{outline:4px dashed var(--navy);outline-offset:10px;border-radius:40px}
 .frasco svg.vidrio{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .frasco .dentro{position:absolute;left:12%;right:12%;top:24%;bottom:5%;overflow:hidden;border-radius:0 0 50px 50px}
-.frasco .dentro svg{position:absolute}
+.frasco .dentro img{position:absolute}
 .papel{left:50%;top:50%;width:760px;translate:-50% -50%;rotate:-2deg;z-index:60;display:none;font-size:58px;line-height:1.05;min-height:300px;padding:44px 56px 40px}
 .papel.ver{display:block}
 .papel .n{font-family:"Special Elite";font-size:22px;color:var(--navy);margin-bottom:10px}
@@ -128,7 +128,7 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
 .velo.ver{display:block}
 
 .lluvia{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-.lluvia svg{position:absolute;top:-90px;animation:cae linear forwards}
+.lluvia img{position:absolute;top:-90px;animation:cae linear forwards}
 @keyframes cae{to{transform:translateY(1000px) rotate(var(--giro,360deg))}}
 
 /* transición: papel denim rasgado */
@@ -262,7 +262,7 @@ body{background:#d9d8d2;overflow:hidden;font-family:"Special Elite",monospace;-w
     </button>
     <div class="monton" id="monton" aria-hidden="true"></div>
     <div class="flotan" id="flotan" aria-hidden="true"></div>
-    <p class="mano" style="left:610px;top:838px;font-size:32px;color:var(--navy)">tócalo · sale un papelito distinto cada vez</p>
+    <p class="mano" style="left:600px;top:832px;font-size:32px;color:var(--navy);background:#ecebe6;padding:0 14px;rotate:-1deg;box-shadow:0 4px 10px rgb(20 30 70/.15)">tócalo · sale un papelito distinto cada vez</p>
     <img class="pz" data-in src="img2/p-abrazo.webp" alt="" style="--x:200px;--y:420px;--w:320px;--r:-6deg">
     <img class="pz" data-in src="img2/p-pinguinos-rosa.webp" alt="" style="--x:1090px;--y:420px;--w:260px;--r:5deg">
     <img class="pz" data-in src="img2/osito.webp" alt="" style="--x:60px;--y:120px;--w:200px;--r:-8deg">
@@ -419,21 +419,13 @@ function pintarRansom(el, texto, r) {
 }
 $$("[data-ransom]").forEach(el => pintarRansom(el, el.dataset.ransom, semilla(+el.dataset.semilla || 1)));
 
-/* gomitas tipo osito y gusanito */
-const DULCES = ["#e8253a", "#ffcf2e", "#36c46b", "#ff8a1f", "#f04da0", "#7fc4ff"];
-function osito(color, size) {
-  const id = "o" + Math.random().toString(36).slice(2, 7);
-  return `<svg width="${size}" height="${size * 1.2}" viewBox="0 0 50 60" aria-hidden="true"><defs><radialGradient id="${id}" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".35" stop-color="${color}" stop-opacity=".92"/><stop offset="1" stop-color="${color}"/></radialGradient></defs>
-  <g fill="url(#${id})"><circle cx="14" cy="9" r="6"/><circle cx="36" cy="9" r="6"/><ellipse cx="25" cy="17" rx="13" ry="11"/><ellipse cx="25" cy="40" rx="15" ry="16"/><ellipse cx="9" cy="32" rx="6" ry="5"/><ellipse cx="41" cy="32" rx="6" ry="5"/><ellipse cx="14" cy="54" rx="7" ry="6"/><ellipse cx="36" cy="54" rx="7" ry="6"/></g>
-  <ellipse cx="19" cy="34" rx="4" ry="7" fill="#fff" opacity=".45"/></svg>`;
-}
-function gusanito(c1, c2, size) {
-  const id = "g" + Math.random().toString(36).slice(2, 7);
-  return `<svg width="${size}" height="${size * .5}" viewBox="0 0 120 60" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset=".5" stop-color="${c1}"/><stop offset=".5" stop-color="${c2}"/></linearGradient></defs>
-  <path d="M10 40 C30 0 50 60 70 25 S105 10 112 30" stroke="url(#${id})" stroke-width="16" fill="none" stroke-linecap="round"/>
-  <path d="M10 40 C30 0 50 60 70 25 S105 10 112 30" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="1 7" opacity=".9"/></svg>`;
-}
-const dulce = () => Math.random() < .6 ? osito(elegir(DULCES), azar(34, 58)) : gusanito(elegir(DULCES), elegir(DULCES), azar(70, 110));
+/* gomitas reales recortadas: ositos de gelatina y gusanitos ácidos */
+const OSOS = Array.from({ length: 12 }, (_, k) => `go${k}`);
+const GUSANOS = [["gu0", 30], ["gu1", 30], ["gu2", 30], ["gu3", 30], ["gx0", 120], ["gx1", 110]];
+const img = (n, w) => `<img src="img2/gomita-${n}.webp" alt="" width="${Math.round(w)}" decoding="async">`;
+const oso = (w = azar(36, 58)) => img(elegir(OSOS), w);
+const gusano = (f = 1) => { const [n, w] = elegir(GUSANOS); return img(n, w * f * azar(.85, 1.15)); };
+const dulce = (f = 1) => Math.random() < .55 ? oso(azar(36, 58) * f) : gusano(f);
 const dentro = $("#dentro");
 for (let i = 0; i < 120; i++) {
   const w = document.createElement("div"); w.innerHTML = dulce();
@@ -455,7 +447,7 @@ for (let i = 0; i < 46; i++) {
   pegar(monton, 800 + lado * (60 + lejos * 330) - 30, 735 + azar(-12, 30) + lejos * 18, dulce());
 }
 [[470, 300], [1045, 225], [455, 560], [1080, 545], [985, 655], [575, 670], [1180, 770], [380, 790]].forEach(([x, y], k) => {
-  const g = pegar(flotan, x, y, k % 3 ? osito(elegir(DULCES), azar(56, 78)) : gusanito(elegir(DULCES), elegir(DULCES), azar(110, 140)));
+  const g = pegar(flotan, x, y, k % 3 ? oso(azar(64, 88)) : gusano(1.35));
   g.style.setProperty("--d", azar(2.8, 4.6) + "s"); g.style.setProperty("--dl", -azar(0, 3) + "s"); g.style.setProperty("--g", azar(-25, 25) + "deg");
 });
 /* al tocar: saltan gomitas por la boca del frasco */
